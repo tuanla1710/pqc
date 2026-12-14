@@ -1,0 +1,18 @@
+PQClean commit 0586a824fc0d49df0b6b6e9179d8d15d06d0974f
+(2026-08-04, https://github.com/PQClean/PQClean)
+
+Vendored, unmodified except as noted:
+  crypto_kem/ml-kem-768/clean
+  crypto_sign/ml-dsa-65/clean
+  common/fips202.h
+  common/fips202.c
+  common/compat.h
+  common/randombytes.h
+
+Local changes:
+  fips202 embeds the Keccak state in the context. Stock PQClean mallocs it.
+  randombytes.c is not the upstream file. It calls getrandom and does not allocate.
+  Scheme sources (kem.c, sign.c, ntt, polynomials) are byte-for-byte upstream.
+
+Licenses: CC0 on the scheme directories (see each LICENSE). Keccak in fips202.c
+is public domain, as stated in that file's header.

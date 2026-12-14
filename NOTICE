@@ -1,0 +1,13 @@
+Third-party components
+
+third_party/pqclean/ml-kem-768 and third_party/pqclean/ml-dsa-65
+are taken from PQClean and are CC0. See each directory's LICENSE.
+
+third_party/pqclean/common/fips202.c embeds a public-domain Keccak
+implementation. The file header names the authors. The context in this
+tree stores its state inline and does not call malloc.
+
+third_party/pqclean/common/randombytes.c is local to this tree. It
+calls pqc_random and does not allocate.
+
+The MIT license in the root applies to the rest of the tree.

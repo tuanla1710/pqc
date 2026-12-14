@@ -1,0 +1,12 @@
+liblightpqc.a
+examples/two_peers
+sym_kat
+nomalloc_test
+pqc_confirm
+pqc_sim
+point_a
+point_b
+phase2_test
+phase4_measure
+src/*.o
+third_party/pqclean/**/*.o
