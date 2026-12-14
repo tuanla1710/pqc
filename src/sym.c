@@ -175,11 +175,14 @@ static int sha256_final(sha256_ctx *ctx, uint8_t out[32])
     return PQC_OK;
 }
 
-static int sha256(const uint8_t *msg, size_t len, uint8_t out[32])
+int pqc_sha256(const uint8_t *msg, size_t len, uint8_t out[32])
 {
     sha256_ctx ctx;
     int rc;
 
+    if (out == NULL || (msg == NULL && len != 0u)) {
+        return PQC_ERR_ARG;
+    }
     sha256_init(&ctx);
     rc = sha256_update(&ctx, msg, len);
     if (rc != PQC_OK) {
@@ -203,7 +206,7 @@ static int hmac_init(hmac_ctx *ctx, const uint8_t *key, size_t key_len)
 
     memset(kpad, 0, sizeof(kpad));
     if (key_len > sizeof(kpad)) {
-        rc = sha256(key, key_len, kpad);
+        rc = pqc_sha256(key, key_len, kpad);
         if (rc != PQC_OK) {
             pqc_cleanse(kpad, sizeof(kpad));
             return rc;
@@ -255,6 +258,14 @@ static int hmac_final(hmac_ctx *ctx, uint8_t out[32])
     pqc_cleanse(inner, sizeof(inner));
     pqc_cleanse(ctx, sizeof(*ctx));
     return rc;
+}
+
+int pqc_hkdf_sha256(const uint8_t *ikm, size_t ikm_len,
+                    const uint8_t *salt, size_t salt_len,
+                    const uint8_t *info, size_t info_len,
+                    uint8_t *out, size_t out_len)
+{
+    return pqc_sym_hkdf_sha256(ikm, ikm_len, salt, salt_len, info, info_len, out, out_len);
 }
 
 int pqc_sym_hkdf_sha256(const uint8_t *ikm, size_t ikm_len,
@@ -794,11 +805,11 @@ int pqc_sym_selftest(void)
     int rc;
 
     pqc_sym_fail_reason = NULL;
-    rc = sha256((const uint8_t *)"abc", 3, dig);
+    rc = pqc_sha256((const uint8_t *)"abc", 3, dig);
     if (rc != PQC_OK || mem_eq("sha256 abc", dig, abc_dig, sizeof(dig)) != PQC_OK) {
         return PQC_ERR_CRYPTO;
     }
-    rc = sha256(NULL, 0, dig);
+    rc = pqc_sha256(NULL, 0, dig);
     if (rc != PQC_OK || mem_eq("sha256 empty", dig, empty_dig, sizeof(dig)) != PQC_OK) {
         return PQC_ERR_CRYPTO;
     }

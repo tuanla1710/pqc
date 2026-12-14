@@ -134,10 +134,14 @@ A passing test prints `PASS` and the test id. A failing test prints `FAIL`, the 
 
 ## Later files
 
-When this design is implemented, the sources are:
+The build order is [implementation.md](implementation.md). When this design is implemented, the sources are:
 
 ```
+apps/qkd/Makefile
+apps/qkd/scripts/build.sh
 apps/qkd/include/qln.h
+apps/qkd/include/qln_version.h
+apps/qkd/src/node/qln_version.c
 apps/qkd/src/node/qln_id.c
 apps/qkd/src/node/qln_commission.c
 apps/qkd/src/node/qln_pipe.c
@@ -148,8 +152,9 @@ apps/qkd/src/node/node.c
 apps/qkd/src/kme/kme.cpp
 apps/qkd/src/kme/relay.cpp
 apps/qkd/src/qkms/qkms.cpp
-apps/qkd/web/          TypeScript and React, built to static files
 apps/qkd/src/qkd_example.cpp
+apps/qkd/web/console/     TypeScript and React, built to static files
+apps/qkd/web/guide/       operator reading pages
 ```
 
-`node` is C. `kme` and `qkms` are C++. `qkd_example.cpp` links the C node objects, the C++ KME and QKMS objects, and `liblightpqc.a`. The photon model uses caller-owned buffers. The TLS stacks allocate their own buffers. SHA-256 for CONFIRM uses the export of the hash already in `src/sym.c` when that export exists.
+`node` is C. `kme` and `qkms` are C++. `qkd_example.cpp` links the C node objects, the C++ KME and QKMS objects, and `liblightpqc.a`. The photon model uses caller-owned buffers. The TLS stacks allocate their own buffers. SHA-256 for CONFIRM uses `pqc_sha256` and `pqc_hkdf_sha256`, exported from `src/sym.c`. `apps/qkd/scripts/build.sh` builds the three images and the harness. A module that still belongs to a later phase returns `QLN_ERR_PHASE`.

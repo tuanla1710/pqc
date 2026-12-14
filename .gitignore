@@ -1,12 +1,20 @@
-liblightpqc.a
-examples/two_peers
-sym_kat
-nomalloc_test
-pqc_confirm
-pqc_sim
-point_a
-point_b
-phase2_test
-phase4_measure
-src/*.o
-third_party/pqclean/**/*.o
+# Compiler products
+*.o
+*.a
+*.d
+
+# Host binaries from the root Makefile
+/examples/two_peers
+/sym_kat
+/nomalloc_test
+/pqc_confirm
+/pqc_sim
+/point_a
+/point_b
+/phase2_test
+/phase4_measure
+
+# QKD images and the operator-console toolchain
+/apps/qkd/build/
+/apps/qkd/web/console/node_modules/
+/apps/qkd/web/console/dist/

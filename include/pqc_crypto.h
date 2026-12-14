@@ -77,4 +77,11 @@ int pqc_aead_open(const uint8_t key[PQC_AEAD_KEY_LEN],
 int pqc_random(uint8_t *buf, size_t len);
 void pqc_cleanse(void *ptr, size_t len);
 
+/* SHA-256 and HKDF-SHA-256 already implemented in src/sym.c. */
+int pqc_sha256(const uint8_t *msg, size_t len, uint8_t out[32]);
+int pqc_hkdf_sha256(const uint8_t *ikm, size_t ikm_len,
+                    const uint8_t *salt, size_t salt_len,
+                    const uint8_t *info, size_t info_len,
+                    uint8_t *out, size_t out_len);
+
 #endif
