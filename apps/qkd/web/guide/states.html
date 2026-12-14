@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>States · QKMS</title>
+  <link rel="stylesheet" href="console.css">
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <div class="brand">QKMS console<small>profile P1 · network 0001</small></div>
+      <a href="index.html">Overview</a>
+      <a href="devices.html">Devices</a>
+      <a href="nodes.html">Nodes</a>
+      <a href="kmes.html">KMEs</a>
+      <a href="links.html">Links</a>
+      <a href="saes.html">SAEs</a>
+      <a href="topology.html">Topology</a>
+      <a href="states.html" aria-current="page">States</a>
+      <a href="status.html">Status</a>
+      <a href="server.html">Server</a>
+      <a href="factory.html">Factory</a>
+    </nav>
+    <main>
+      <h1>States</h1>
+      <p class="lead">One machine for the node, one for each SAE, and the same up and down words on each KME and on the QKMS. A fault on S(1,3) does not move S(1,6). The full transitions are in <code>apps/qkd/docs/states.md</code>.</p>
+      <p class="banner">This page does not show a key. A dropped key is wiped before the SAE returns to armed. The same key id is not tried again.</p>
+      <h2>Node</h2>
+      <table>
+        <thead><tr><th>State</th><th>What is stored</th><th>Management TLS</th></tr></thead>
+        <tbody>
+          <tr><td><code>blank</code></td><td>nothing</td><td>down</td></tr>
+          <tr><td><code>personalized</code></td><td>device key and the QKMS public key</td><td>down</td></tr>
+          <tr><td><code>reachable</code></td><td>device row and the management address</td><td>listening</td></tr>
+          <tr><td><code>assigned</code></td><td>node id and KME id</td><td>listening. This is the running state</td></tr>
+        </tbody>
+      </table>
+      <p class="call">HTTP 401, HTTP 400, and a TLS close keep the previous assignment. HTTP 409 refuses the new row and leaves every existing SAE file in place.</p>
+      <h2>Up and down</h2>
+      <table>
+        <thead><tr><th>Word</th><th>Meaning</th><th>On the change</th></tr></thead>
+        <tbody>
+          <tr><td>node up</td><td>Process is assigned and the QKMS management session is up</td><td>Each SAE reloads from its file. Holds are empty</td></tr>
+          <tr><td>node down</td><td>Process stopped, or management TLS is down</td><td>QKMS marks it. Every SAE facing this node becomes peer down</td></tr>
+          <tr><td>link up</td><td>L2 TLS of this SAE pair is up</td><td>Photon run, HINT, and application data are allowed</td></tr>
+          <tr><td>link down</td><td>That L2 session is closed</td><td>Wipe any hold. This SAE returns to armed. Other links stay</td></tr>
+          <tr><td>peer up</td><td>The peer SAE completed the handshake with the commissioned certificate</td><td>Link may become up</td></tr>
+          <tr><td>peer down</td><td>Peer node is down, or the peer SAE closed</td><td>Forces link down. The stored peer id is not replaced</td></tr>
+        </tbody>
+      </table>
+      <p class="call">Link up is allowed only while peer up. Node up can continue while one link is down.</p>
+      <h2>Each SAE</h2>
+      <table>
+        <thead><tr><th>State</th><th>Meaning</th><th>On fault</th></tr></thead>
+        <tbody>
+          <tr><td><code>named</code></td><td>Link PUT stored. Peer public key is missing. L2 is down</td><td>stay</td></tr>
+          <tr><td><code>keyed</code></td><td>Peer public key stored. Certificates are not both present</td><td>stay. L2 stays down</td></tr>
+          <tr><td><code>armed</code></td><td>Ready for a run. Also the state after every finished run and every fault</td><td>next run starts at photons</td></tr>
+          <tr><td><code>photons</code></td><td>Photon pipe open</td><td>abort returns to armed. No deposit</td></tr>
+          <tr><td><code>reconciling</code></td><td>BASES, SAMPLE, PARITY, FINISH on the L2 TLS session</td><td>L2 drop returns to armed. No key kept</td></tr>
+          <tr><td><code>depositing</code></td><td>POST deposit to this SAE’s own KME</td><td>TLS failure, HTTP 401, or HTTP 409 wipes the buffer and returns to armed</td></tr>
+          <tr><td><code>awaiting</code></td><td>KME holds the block. This SAE does not</td><td>HTTP 503 or the 30 second KME hold returns to armed</td></tr>
+          <tr><td><code>holding</code></td><td>32 octets in volatile memory, 30 second deadline</td><td>deadline wipes the octets and returns to armed</td></tr>
+          <tr><td><code>hinting</code></td><td>HINT is the Key IDs object, with no key octets</td><td>L2 drop wipes the hold and returns to armed</td></tr>
+          <tr><td><code>applying</code></td><td>Application plaintext on the L2 TLS session</td><td>after send or failure, the hold is wiped and the state is armed</td></tr>
+        </tbody>
+      </table>
+      <p class="call">While armed, with link and peer up, the SAE calls Get status. If <code>stored_key_count</code> is below 4 it starts a photon run. An unread block is deleted after 30 seconds. After both SAEs have read a block, that key stays in memory and still encrypts their payloads while the KME is down. A peer that is down does not start a run. Status for the operator stays on <a href="status.html">Status</a>.</p>
+      <h2>KME server</h2>
+      <table>
+        <thead><tr><th>Word</th><th>On a KME</th><th>On the change</th></tr></thead>
+        <tbody>
+          <tr><td>node up</td><td>This KME process is serving and the QKMS session is up</td><td>Key table starts empty after a restart. Member rows are reloaded</td></tr>
+          <tr><td>node down</td><td>Process stopped, or management TLS is down</td><td>Volatile blocks are wiped. SAEs in a run return to armed</td></tr>
+          <tr><td>link up</td><td>HTTPS confirm session to one neighbor KME</td><td>CONFIRM may be sent. The key octets stay off that session</td></tr>
+          <tr><td>link down</td><td>That confirm session is closed</td><td>No CONFIRM and no relay blob. Other neighbors stay as they are</td></tr>
+          <tr><td>peer up</td><td>The neighbor KME completed the handshake</td><td>Link may become up</td></tr>
+          <tr><td>peer down</td><td>That neighbor KME is down</td><td>Forces link down. Unconfirmed blocks age out at 30 seconds</td></tr>
+        </tbody>
+      </table>
+      <p class="call">A member node going down does not make the KME down. KME1 can be link down toward KME3 and link up toward KME2.</p>
+      <h2>QKMS server</h2>
+      <table>
+        <thead><tr><th>Word</th><th>On the QKMS</th><th>On the change</th></tr></thead>
+        <tbody>
+          <tr><td>node up</td><td>Inventory is loaded and TCP 443 is answering an enrolled operator certificate</td><td>Inventory reloads. No key is restored, because this server never stored one</td></tr>
+          <tr><td>node down</td><td>Backend is stopped</td><td>No PUT and no console. Nodes and KMEs keep the rows they already accepted</td></tr>
+          <tr><td>link up</td><td>RESTCONF HTTPS to one node or one KME</td><td>PUT and GET for that peer</td></tr>
+          <tr><td>link down</td><td>That management session is closed</td><td>Retry. Do not write a new row until the link is up</td></tr>
+          <tr><td>peer up</td><td>That node or KME completed the handshake</td><td>Status can be read</td></tr>
+          <tr><td>peer down</td><td>That node or KME does not answer</td><td>Mark it down. A write that needs it returns HTTP 503. Other peers stay up</td></tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</body>
+</html>

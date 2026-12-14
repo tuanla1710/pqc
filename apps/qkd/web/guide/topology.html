@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Topology · QKMS</title>
+  <link rel="stylesheet" href="console.css">
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <div class="brand">QKMS console<small>profile P1 · network 0001</small></div>
+      <a href="index.html">Overview</a>
+      <a href="devices.html">Devices</a>
+      <a href="nodes.html">Nodes</a>
+      <a href="kmes.html">KMEs</a>
+      <a href="links.html">Links</a>
+      <a href="saes.html">SAEs</a>
+      <a href="topology.html" aria-current="page">Topology</a>
+      <a href="states.html">States</a>
+      <a href="status.html">Status</a>
+      <a href="server.html">Server</a>
+      <a href="factory.html">Factory</a>
+    </nav>
+    <main>
+      <h1>Network topology</h1>
+      <p class="lead">The conformance site is a complete graph. Six nodes, each linked to the other five. Fifteen ENC links. Hover a line to read the link name.</p>
+      <svg class="topo" viewBox="0 0 900 460" role="img" aria-label="Six nodes in three KMEs, every pair linked">
+        <rect class="kme" x="24" y="64" width="232" height="360"></rect>
+        <rect class="kme" x="334" y="64" width="232" height="360"></rect>
+        <rect class="kme" x="644" y="64" width="232" height="360"></rect>
+        <text class="klabel" x="40" y="92">KME1 · 10.0.1.10</text>
+        <text class="klabel" x="350" y="92">KME2 · 10.0.2.10</text>
+        <text class="klabel" x="660" y="92">KME3 · 10.0.3.10</text>
+
+        <line class="link local" x1="140" y1="180" x2="140" y2="330"><title>L12 · inside KME1</title></line>
+        <line class="link" x1="140" y1="180" x2="450" y2="180"><title>L13 · KME1–KME2</title></line>
+        <line class="link" x1="140" y1="180" x2="450" y2="330"><title>L14 · KME1–KME2</title></line>
+        <line class="link" x1="140" y1="180" x2="760" y2="180"><title>L15 · KME1–KME3</title></line>
+        <line class="link" x1="140" y1="180" x2="760" y2="330"><title>L16 · KME1–KME3</title></line>
+        <line class="link" x1="140" y1="330" x2="450" y2="180"><title>L23 · KME1–KME2</title></line>
+        <line class="link" x1="140" y1="330" x2="450" y2="330"><title>L24 · KME1–KME2</title></line>
+        <line class="link" x1="140" y1="330" x2="760" y2="180"><title>L25 · KME1–KME3</title></line>
+        <line class="link" x1="140" y1="330" x2="760" y2="330"><title>L26 · KME1–KME3</title></line>
+        <line class="link local" x1="450" y1="180" x2="450" y2="330"><title>L34 · inside KME2</title></line>
+        <line class="link" x1="450" y1="180" x2="760" y2="180"><title>L35 · KME2–KME3</title></line>
+        <line class="link" x1="450" y1="180" x2="760" y2="330"><title>L36 · KME2–KME3</title></line>
+        <line class="link" x1="450" y1="330" x2="760" y2="180"><title>L45 · KME2–KME3</title></line>
+        <line class="link" x1="450" y1="330" x2="760" y2="330"><title>L46 · KME2–KME3</title></line>
+        <line class="link local" x1="760" y1="180" x2="760" y2="330"><title>L56 · inside KME3</title></line>
+
+        <a href="nodes.html"><circle class="node" cx="140" cy="180" r="28"></circle><text class="nid" x="140" y="185">N1</text></a>
+        <a href="nodes.html"><circle class="node" cx="140" cy="330" r="28"></circle><text class="nid" x="140" y="335">N2</text></a>
+        <a href="nodes.html"><circle class="node" cx="450" cy="180" r="28"></circle><text class="nid" x="450" y="185">N3</text></a>
+        <a href="nodes.html"><circle class="node" cx="450" cy="330" r="28"></circle><text class="nid" x="450" y="335">N4</text></a>
+        <a href="nodes.html"><circle class="node" cx="760" cy="180" r="28"></circle><text class="nid" x="760" y="185">N5</text></a>
+        <a href="nodes.html"><circle class="node" cx="760" cy="330" r="28"></circle><text class="nid" x="760" y="335">N6</text></a>
+        <text class="nip" x="140" y="224">10.0.1.1</text>
+        <text class="nip" x="140" y="374">10.0.1.2</text>
+        <text class="nip" x="450" y="224">10.0.2.1</text>
+        <text class="nip" x="450" y="374">10.0.2.2</text>
+        <text class="nip" x="760" y="224">10.0.3.1</text>
+        <text class="nip" x="760" y="374">10.0.3.2</text>
+      </svg>
+      <p class="legend"><span><i class="swatch local"></i>Same KME, hash compared locally</span><span><i class="swatch cross"></i>Two KMEs, CONFIRM on their HTTPS session</span></p>
+      <p class="call">Each line is one SAE pair, one L2 pipe, and one photon pipe. The SAE ids are on <a href="links.html">Links</a>. Live up or down is on <a href="status.html">Status</a>.</p>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Status · QKMS</title>
+  <link rel="stylesheet" href="console.css">
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <div class="brand">QKMS console<small>profile P1 · network 0001</small></div>
+      <a href="index.html">Overview</a>
+      <a href="devices.html">Devices</a>
+      <a href="nodes.html">Nodes</a>
+      <a href="kmes.html">KMEs</a>
+      <a href="links.html">Links</a>
+      <a href="saes.html">SAEs</a>
+      <a href="topology.html">Topology</a>
+      <a href="states.html">States</a>
+      <a href="status.html" aria-current="page">Status</a>
+      <a href="server.html">Server</a>
+      <a href="factory.html">Factory</a>
+    </nav>
+    <main>
+      <h1>Status</h1>
+      <p class="lead">The backend reads <code>GET https://{node}/restconf/data/qln:link={sae_id}/status</code> and <code>GET https://{kme}/restconf/data/qln:status</code>. Enc is the AES-256 key in use at L1, in the ODU encryptor. Standby is the next full AES-256 key. The ODU encryptor switches itself every <code>switch_seconds</code> (60 on this site, set on <a href="server.html">Server</a>, allowed 5 to 7200). The SAE cannot hold that select. The page does not show a key, a key id, or a secret.</p>
+      <p class="banner">HTTP 401 keeps the previous row. HTTP 400 rejects a body that contains a 32-byte key. HTTP 409 rejects a row past a P1 cap.</p>
+      <table>
+        <thead><tr><th>Pair</th><th>Ends</th><th>Node</th><th>Link</th><th>Peer</th><th>Photon</th><th>Pool</th><th>Enc</th><th>Standby</th></tr></thead>
+        <tbody>
+          <tr><td>L12</td><td>N1–N2</td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td>1</td><td><span class="pill up">active</span></td><td><span class="pill none">empty</span></td></tr>
+          <tr><td>L13</td><td>N1–N3</td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td>4</td><td><span class="pill up">active</span></td><td><span class="pill up">ready</span></td></tr>
+          <tr><td>L14</td><td>N1–N4</td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td>1</td><td><span class="pill up">active</span></td><td><span class="pill none">empty</span></td></tr>
+          <tr><td>L15</td><td>N1–N5</td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill down">down</span></td><td>0</td><td><span class="pill expired">expired</span></td><td><span class="pill none">empty</span></td></tr>
+          <tr><td>L16</td><td>N1–N6</td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td>1</td><td><span class="pill up">active</span></td><td><span class="pill none">empty</span></td></tr>
+          <tr><td>L23</td><td>N2–N3</td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td>1</td><td><span class="pill up">active</span></td><td><span class="pill none">empty</span></td></tr>
+          <tr><td>L24</td><td>N2–N4</td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td>1</td><td><span class="pill up">active</span></td><td><span class="pill none">empty</span></td></tr>
+          <tr><td>L25</td><td>N2–N5</td><td><span class="pill up">up</span></td><td><span class="pill down">down</span></td><td><span class="pill down">down</span></td><td><span class="pill down">down</span></td><td>0</td><td><span class="pill none">none</span></td><td><span class="pill none">empty</span></td></tr>
+          <tr><td>L26</td><td>N2–N6</td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td>1</td><td><span class="pill up">active</span></td><td><span class="pill none">empty</span></td></tr>
+          <tr><td>L34</td><td>N3–N4</td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td>1</td><td><span class="pill up">active</span></td><td><span class="pill none">empty</span></td></tr>
+          <tr><td>L35</td><td>N3–N5</td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td>1</td><td><span class="pill up">active</span></td><td><span class="pill none">empty</span></td></tr>
+          <tr><td>L36</td><td>N3–N6</td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td>1</td><td><span class="pill up">active</span></td><td><span class="pill none">empty</span></td></tr>
+          <tr><td>L45</td><td>N4–N5</td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td>1</td><td><span class="pill up">active</span></td><td><span class="pill none">empty</span></td></tr>
+          <tr><td>L46</td><td>N4–N6</td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td>1</td><td><span class="pill up">active</span></td><td><span class="pill none">empty</span></td></tr>
+          <tr><td>L56</td><td>N5–N6</td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td><span class="pill up">up</span></td><td>1</td><td><span class="pill up">active</span></td><td><span class="pill none">empty</span></td></tr>
+        </tbody>
+      </table>
+      <p class="call">Each slot is 32 octets, a full AES-256 key. New data is encrypted with the active key. The key-update process fills standby before that tick: a new key both SAEs have read, or a local copy of the active key when the KME request has not finished. Each SAE copies its own active key into standby from RAM without waiting for the peer. No key octets are sent. A peer whose active id matches the local standby id is one tick ahead, and the local key stays. The active and standby pairs stay in the RAM of the node process. Those pages are locked out of swap and out of core dumps, and the 32 octets are wiped when the slot is dropped. The SAE file on disk does not keep them. An account that can read that process memory can still read the key. After the tick, each SAE requests a new key from its own KME. If that request fails, standby keeps the active-key copy and the next tick stays matched. The next request is one retry when the KME session is up, or after 30 seconds. Requests are not sent continuously. A key only one SAE has read is not loaded into the encryptor. On this page L13 is active with standby ready. L15 is expired: the payload count reached 2^20, standby is empty, and the photon pipe is down, so new payloads wait. L25 is none. The other links are active with standby empty. Pool is the unread count, deleted after 30 seconds, and is not the AES-256 key.</p>
+      <h2>KME and QKMS</h2>
+      <table>
+        <thead><tr><th>Server</th><th>Node</th><th>Link</th><th>Peer</th></tr></thead>
+        <tbody>
+          <tr><td>KME1 · 10.0.1.10</td><td><span class="pill up">up</span></td><td>KME2 up, KME3 up</td><td>KME2 up, KME3 up</td></tr>
+          <tr><td>KME2 · 10.0.2.10</td><td><span class="pill up">up</span></td><td>KME1 up, KME3 up</td><td>KME1 up, KME3 up</td></tr>
+          <tr><td>KME3 · 10.0.3.10</td><td><span class="pill up">up</span></td><td>KME1 up, KME2 up</td><td>KME1 up, KME2 up</td></tr>
+          <tr><td>QKMS · 10.0.0.1</td><td><span class="pill up">up</span></td><td>RESTCONF to each node and each KME</td><td>one down peer does not take the others down</td></tr>
+        </tbody>
+      </table>
+      <p class="call">A KME that is node down wipes its key table. The QKMS never holds a key. While the QKMS is node down, no new assignment is sent. The rules are on <a href="states.html">States</a>.</p>
+    </main>
+  </div>
+</body>
+</html>

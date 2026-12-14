@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>QKMS console</title>
+  <link rel="stylesheet" href="console.css">
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <div class="brand">QKMS console<small>profile P1 · network 0001</small></div>
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="devices.html">Devices</a>
+      <a href="nodes.html">Nodes</a>
+      <a href="kmes.html">KMEs</a>
+      <a href="links.html">Links</a>
+      <a href="saes.html">SAEs</a>
+      <a href="topology.html">Topology</a>
+      <a href="states.html">States</a>
+      <a href="status.html">Status</a>
+      <a href="server.html">Server</a>
+      <a href="factory.html">Factory</a>
+    </nav>
+    <main>
+      <h1>Operator console</h1>
+      <p class="lead">One QKMS server image, shipped to every site. This browser talks only to that server at <code>10.0.0.1:443</code> and presents an enrolled operator certificate. The server writes each action with RESTCONF. TLS 1.3 must negotiate group <code>X25519MLKEM768</code> and ML-DSA-65 certificates.</p>
+      <p class="banner">This console has no field for a 32-byte key, a key id, or a secret. Those values stay on the node and the KME.</p>
+      <div class="cards">
+        <a class="card" href="devices.html"><strong>Devices</strong><span>Enroll a factory device id, its public key, and its management IP.</span></a>
+        <a class="card" href="nodes.html"><strong>Nodes</strong><span>Assign a node id and a KME. One PUT per node.</span></a>
+        <a class="card" href="kmes.html"><strong>KMEs</strong><span>Name each KME and the nodes it manages. One member PUT per node.</span></a>
+        <a class="card" href="topology.html"><strong>Topology</strong><span>Six nodes, three KMEs, fifteen links drawn as one graph.</span></a>
+        <a class="card" href="links.html"><strong>Links</strong><span>The conformance network is a complete graph: 15 ENC links, degree 5.</span></a>
+        <a class="card" href="saes.html"><strong>SAEs</strong><span>Add or remove a SAE pair. Each end keeps its own SAE id.</span></a>
+        <a class="card" href="status.html"><strong>Status</strong><span>Each SAE is up or down. No key material.</span></a>
+        <a class="card" href="server.html"><strong>Server</strong><span>The QKMS process: listener, inventory, operator certificate, and the P1 caps.</span></a>
+        <a class="card" href="factory.html"><strong>Factory</strong><span>Same image on every unit. Personalization is the inventory, not a rebuild.</span></a>
+      </div>
+      <h2>Profile P1</h2>
+      <table>
+        <thead><tr><th>Cap</th><th>Limit</th><th>What the console does past the cap</th></tr></thead>
+        <tbody>
+          <tr><td>Nodes on one KME</td><td>32</td><td>HTTP 409. The row is not stored.</td></tr>
+          <tr><td>Peer nodes of one node</td><td>16</td><td>A fully connected network stops at 17 nodes.</td></tr>
+          <tr><td>Links between one pair</td><td>4</td><td>HTTP 409. The extra SAE pair is not stored.</td></tr>
+          <tr><td>SAEs on one node</td><td>64</td><td>HTTP 409.</td></tr>
+          <tr><td>Blocks stored per SAE</td><td>4</td><td>Held on the KME. Not shown here.</td></tr>
+          <tr><td>Relay path</td><td>8 nodes</td><td>The direct link is the path this console provisions.</td></tr>
+          <tr><td>KMEs on this server</td><td>32</td><td>HTTP 409. The inventory file is not extended.</td></tr>
+          <tr><td>Operators on this server</td><td>16</td><td>HTTP 409. The certificate is not stored.</td></tr>
+        </tbody>
+      </table>
+      <h2>Conformance site</h2>
+      <p>Six nodes, three KMEs, fifteen links. QKMS id <code>q:0001.00000001.a40000000001</code>.</p>
+    </main>
+  </div>
+</body>
+</html>

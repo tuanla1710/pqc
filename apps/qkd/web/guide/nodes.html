@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Nodes · QKMS</title>
+  <link rel="stylesheet" href="console.css">
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <div class="brand">QKMS console<small>profile P1 · network 0001</small></div>
+      <a href="index.html">Overview</a>
+      <a href="devices.html">Devices</a>
+      <a href="nodes.html" aria-current="page">Nodes</a>
+      <a href="kmes.html">KMEs</a>
+      <a href="links.html">Links</a>
+      <a href="saes.html">SAEs</a>
+      <a href="topology.html">Topology</a>
+      <a href="states.html">States</a>
+      <a href="status.html">Status</a>
+      <a href="server.html">Server</a>
+      <a href="factory.html">Factory</a>
+    </nav>
+    <main>
+      <h1>Nodes</h1>
+      <p class="lead">Assign an enrolled device a node id and a KME. The backend sends one PUT to that node’s management IP.</p>
+      <form class="panel" action="kmes.html">
+        <label for="device">Device</label>
+        <select id="device" name="device">
+          <option>d:0001.00000001.a50000000001 · 10.0.1.1</option>
+        </select>
+        <label for="node">Node id</label>
+        <input id="node" name="node" value="n:0001.00000001.a10000000001">
+        <label for="kme">KME</label>
+        <select id="kme" name="kme">
+          <option>k:0001.00000001.c0ffee000001</option>
+        </select>
+        <button type="submit">Assign node</button>
+        <p class="call"><code>PUT https://10.0.1.1/restconf/data/qln:node</code> with <code>qkms_id</code>, <code>node_id</code>, <code>kme_id</code>. A 33rd node on one KME returns HTTP 409 and is not stored.</p>
+      </form>
+      <h2>Assigned</h2>
+      <table>
+        <thead><tr><th>Node</th><th>Device IP</th><th>KME</th><th>Degree</th></tr></thead>
+        <tbody>
+          <tr><td><code>n:0001.00000001.a10000000001</code></td><td>10.0.1.1</td><td><a href="kmes.html">KME1</a></td><td>5</td></tr>
+          <tr><td><code>n:0001.00000002.a10000000002</code></td><td>10.0.1.2</td><td><a href="kmes.html">KME1</a></td><td>5</td></tr>
+          <tr><td><code>n:0001.00000003.a10000000003</code></td><td>10.0.2.1</td><td><a href="kmes.html">KME2</a></td><td>5</td></tr>
+          <tr><td><code>n:0001.00000004.a10000000004</code></td><td>10.0.2.2</td><td><a href="kmes.html">KME2</a></td><td>5</td></tr>
+          <tr><td><code>n:0001.00000005.a10000000005</code></td><td>10.0.3.1</td><td><a href="kmes.html">KME3</a></td><td>5</td></tr>
+          <tr><td><code>n:0001.00000006.a10000000006</code></td><td>10.0.3.2</td><td><a href="kmes.html">KME3</a></td><td>5</td></tr>
+        </tbody>
+      </table>
+      <p class="call">Each node then receives its links on <a href="links.html">Links</a>.</p>
+    </main>
+  </div>
+</body>
+</html>

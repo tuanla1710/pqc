@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SAEs · QKMS</title>
+  <link rel="stylesheet" href="console.css">
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <div class="brand">QKMS console<small>profile P1 · network 0001</small></div>
+      <a href="index.html">Overview</a>
+      <a href="devices.html">Devices</a>
+      <a href="nodes.html">Nodes</a>
+      <a href="kmes.html">KMEs</a>
+      <a href="links.html">Links</a>
+      <a href="saes.html" aria-current="page">SAEs</a>
+      <a href="topology.html">Topology</a>
+      <a href="states.html">States</a>
+      <a href="status.html">Status</a>
+      <a href="server.html">Server</a>
+      <a href="factory.html">Factory</a>
+    </nav>
+    <main>
+      <h1>SAEs</h1>
+      <p class="lead">Add creates one SAE on each node of the pair. Remove deletes both ends. The page lists every SAE id. It does not show a key, a key id, or a secret.</p>
+      <h2>Add</h2>
+      <form class="panel" action="saes.html">
+        <label for="node">Node</label>
+        <select id="node" name="node">
+          <option>n:0001.00000001.a10000000001 · N1 · 10.0.1.1</option>
+          <option>n:0001.00000002.a10000000002 · N2 · 10.0.1.2</option>
+          <option>n:0001.00000003.a10000000003 · N3 · 10.0.2.1</option>
+          <option>n:0001.00000004.a10000000004 · N4 · 10.0.2.2</option>
+          <option>n:0001.00000005.a10000000005 · N5 · 10.0.3.1</option>
+          <option>n:0001.00000006.a10000000006 · N6 · 10.0.3.2</option>
+        </select>
+        <label for="peer">Peer node</label>
+        <select id="peer" name="peer">
+          <option>n:0001.00000003.a10000000003 · N3 · 10.0.2.1</option>
+          <option>n:0001.00000001.a10000000001 · N1 · 10.0.1.1</option>
+          <option>n:0001.00000002.a10000000002 · N2 · 10.0.1.2</option>
+          <option>n:0001.00000004.a10000000004 · N4 · 10.0.2.2</option>
+          <option>n:0001.00000005.a10000000005 · N5 · 10.0.3.1</option>
+          <option>n:0001.00000006.a10000000006 · N6 · 10.0.3.2</option>
+        </select>
+        <label for="l2">L2 port on the first node</label>
+        <input id="l2" name="l2" value="pipe:L13">
+        <label for="photon">Photon port on the first node</label>
+        <input id="photon" name="photon" value="photon:L13">
+        <button type="submit">Add SAE pair</button>
+        <p class="call">The backend allocates two SAE ids, <code>PUT</code>s <code>qln:link</code> on each node, reads each public key, writes the peer public key, then <code>PUT</code>s the ML-DSA-65 certificates on the nodes and on their KMEs. A fifth parallel link between the same pair, or a 65th SAE on one node, returns HTTP 409 and is not stored. Both management sessions must be link up.</p>
+      </form>
+      <h2>Installed</h2>
+      <table>
+        <thead><tr><th>Pair</th><th>SAE</th><th>On</th><th>Peer SAE</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>L12</td><td><code>s:0001.00000001.0002.b101020000</code></td><td>N1</td><td><code>s:0001.00000002.0001.b102010000</code></td><td><form action="saes.html"><button class="danger" type="submit">Remove</button></form></td></tr>
+          <tr><td>L13</td><td><code>s:0001.00000001.0003.b101030000</code></td><td>N1</td><td><code>s:0001.00000003.0001.b103010000</code></td><td><form action="saes.html"><button class="danger" type="submit">Remove</button></form></td></tr>
+          <tr><td>L14</td><td><code>s:0001.00000001.0004.b101040000</code></td><td>N1</td><td><code>s:0001.00000004.0001.b104010000</code></td><td><form action="saes.html"><button class="danger" type="submit">Remove</button></form></td></tr>
+          <tr><td>L15</td><td><code>s:0001.00000001.0005.b101050000</code></td><td>N1</td><td><code>s:0001.00000005.0001.b105010000</code></td><td><form action="saes.html"><button class="danger" type="submit">Remove</button></form></td></tr>
+          <tr><td>L16</td><td><code>s:0001.00000001.0006.b101060000</code></td><td>N1</td><td><code>s:0001.00000006.0001.b106010000</code></td><td><form action="saes.html"><button class="danger" type="submit">Remove</button></form></td></tr>
+          <tr><td>L23</td><td><code>s:0001.00000002.0003.b102030000</code></td><td>N2</td><td><code>s:0001.00000003.0002.b103020000</code></td><td><form action="saes.html"><button class="danger" type="submit">Remove</button></form></td></tr>
+          <tr><td>L24</td><td><code>s:0001.00000002.0004.b102040000</code></td><td>N2</td><td><code>s:0001.00000004.0002.b104020000</code></td><td><form action="saes.html"><button class="danger" type="submit">Remove</button></form></td></tr>
+          <tr><td>L25</td><td><code>s:0001.00000002.0005.b102050000</code></td><td>N2</td><td><code>s:0001.00000005.0002.b105020000</code></td><td><form action="saes.html"><button class="danger" type="submit">Remove</button></form></td></tr>
+          <tr><td>L26</td><td><code>s:0001.00000002.0006.b102060000</code></td><td>N2</td><td><code>s:0001.00000006.0002.b106020000</code></td><td><form action="saes.html"><button class="danger" type="submit">Remove</button></form></td></tr>
+          <tr><td>L34</td><td><code>s:0001.00000003.0004.b103040000</code></td><td>N3</td><td><code>s:0001.00000004.0003.b104030000</code></td><td><form action="saes.html"><button class="danger" type="submit">Remove</button></form></td></tr>
+          <tr><td>L35</td><td><code>s:0001.00000003.0005.b103050000</code></td><td>N3</td><td><code>s:0001.00000005.0003.b105030000</code></td><td><form action="saes.html"><button class="danger" type="submit">Remove</button></form></td></tr>
+          <tr><td>L36</td><td><code>s:0001.00000003.0006.b103060000</code></td><td>N3</td><td><code>s:0001.00000006.0003.b106030000</code></td><td><form action="saes.html"><button class="danger" type="submit">Remove</button></form></td></tr>
+          <tr><td>L45</td><td><code>s:0001.00000004.0005.b104050000</code></td><td>N4</td><td><code>s:0001.00000005.0004.b105040000</code></td><td><form action="saes.html"><button class="danger" type="submit">Remove</button></form></td></tr>
+          <tr><td>L46</td><td><code>s:0001.00000004.0006.b104060000</code></td><td>N4</td><td><code>s:0001.00000006.0004.b106040000</code></td><td><form action="saes.html"><button class="danger" type="submit">Remove</button></form></td></tr>
+          <tr><td>L56</td><td><code>s:0001.00000005.0006.b105060000</code></td><td>N5</td><td><code>s:0001.00000006.0005.b106050000</code></td><td><form action="saes.html"><button class="danger" type="submit">Remove</button></form></td></tr>
+        </tbody>
+      </table>
+      <p id="result" class="banner" hidden></p>
+      <p class="call">Remove closes the L2 session, wipes any hold, and sends <code>DELETE https://{node}/restconf/data/qln:link={sae_id}</code> to both nodes plus <code>DELETE</code> of each SAE certificate on the node and on its KME. The KME drops unread blocks for that pair. The node stays assigned. Every other SAE on those nodes stays. If either management session is down, the row stays until both deletes succeed. HTTP 401 leaves the SAE files in place. Live state is on <a href="status.html">Status</a>.</p>
+      <script>
+        var result = document.getElementById("result");
+        document.querySelectorAll("form").forEach(function (form) {
+          form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            var button = event.submitter;
+            var removing = button && button.classList.contains("danger");
+            if (removing) {
+              var pair = form.closest("tr").cells[0].textContent;
+              result.hidden = false;
+              result.textContent = "Remove " + pair + " deletes both SAE ends. The sample inventory on this page stays so the conformance list remains visible.";
+              return;
+            }
+            var node = document.getElementById("node").value.split(" · ")[1];
+            var peer = document.getElementById("peer").value.split(" · ")[1];
+            result.hidden = false;
+            result.textContent = "Add SAE pair " + node + "–" + peer + " allocates two new SAE ids and PUTs the link on both nodes. A fifth parallel link returns HTTP 409.";
+          });
+        });
+      </script>
+    </main>
+  </div>
+</body>
+</html>

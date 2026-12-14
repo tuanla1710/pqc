@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>KMEs · QKMS</title>
+  <link rel="stylesheet" href="console.css">
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <div class="brand">QKMS console<small>profile P1 · network 0001</small></div>
+      <a href="index.html">Overview</a>
+      <a href="devices.html">Devices</a>
+      <a href="nodes.html">Nodes</a>
+      <a href="kmes.html" aria-current="page">KMEs</a>
+      <a href="links.html">Links</a>
+      <a href="saes.html">SAEs</a>
+      <a href="topology.html">Topology</a>
+      <a href="states.html">States</a>
+      <a href="status.html">Status</a>
+      <a href="server.html">Server</a>
+      <a href="factory.html">Factory</a>
+    </nav>
+    <main>
+      <h1>KMEs</h1>
+      <p class="lead">One PUT per member node. KME1 receives N1, then N2. The same pattern is repeated for KME2 and KME3.</p>
+      <form class="panel" action="links.html">
+        <label for="kme">KME</label>
+        <input id="kme" name="kme" value="k:0001.00000001.c0ffee000001">
+        <label for="kip">KME management IP</label>
+        <input id="kip" name="kip" value="10.0.1.10">
+        <label for="member">Member node</label>
+        <input id="member" name="member" value="n:0001.00000001.a10000000001">
+        <button type="submit">Add member</button>
+        <p class="call"><code>PUT https://10.0.1.10/restconf/data/qln:member=n:0001.00000001.a10000000001</code> with <code>kme_id</code> and <code>node_id</code>.</p>
+      </form>
+      <h2>Membership</h2>
+      <table>
+        <thead><tr><th>KME</th><th>Address</th><th>Members</th><th>Confirm peers</th></tr></thead>
+        <tbody>
+          <tr><td><code>k:0001.00000001.c0ffee000001</code></td><td>10.0.1.10</td><td><a href="nodes.html">N1</a>, N2</td><td>KME2, KME3</td></tr>
+          <tr><td><code>k:0001.00000002.c0ffee000002</code></td><td>10.0.2.10</td><td>N3, N4</td><td>KME1, KME3</td></tr>
+          <tr><td><code>k:0001.00000003.c0ffee000003</code></td><td>10.0.3.10</td><td>N5, N6</td><td>KME1, KME2</td></tr>
+        </tbody>
+      </table>
+      <p class="call">The QKMS writes each confirm peer with <code>PUT qln:neighbor</code>: the peer KME id, its management address, and its public key. CONFIRM on that session carries a key id and a hash. A key that must cross KMEs uses <code>ext_keys</code> and then does carry key octets in <code>value</code>. This page shows neither. Link ends are assigned on <a href="links.html">Links</a>.</p>
+    </main>
+  </div>
+</body>
+</html>

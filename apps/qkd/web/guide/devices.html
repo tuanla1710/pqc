@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Devices · QKMS</title>
+  <link rel="stylesheet" href="console.css">
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <div class="brand">QKMS console<small>profile P1 · network 0001</small></div>
+      <a href="index.html">Overview</a>
+      <a href="devices.html" aria-current="page">Devices</a>
+      <a href="nodes.html">Nodes</a>
+      <a href="kmes.html">KMEs</a>
+      <a href="links.html">Links</a>
+      <a href="saes.html">SAEs</a>
+      <a href="topology.html">Topology</a>
+      <a href="states.html">States</a>
+      <a href="status.html">Status</a>
+      <a href="server.html">Server</a>
+      <a href="factory.html">Factory</a>
+    </nav>
+    <main>
+      <h1>Devices</h1>
+      <p class="lead">The only enrollment step. The operator enters the device id printed at the factory, the ML-DSA-65 public key, and the management IP typed on the unit. The secret never leaves the unit and is not a field on this page.</p>
+      <p class="banner">A public key is 1952 bytes, shown here as “enrolled”. The page does not display the key octets.</p>
+      <form class="panel" action="nodes.html">
+        <label for="device">Device id</label>
+        <input id="device" name="device" value="d:0001.00000007.a50000000007">
+        <label for="ip">Management IP</label>
+        <input id="ip" name="ip" value="10.0.1.7">
+        <label for="pub">Public key</label>
+        <input id="pub" name="pub" value="enrolled ML-DSA-65 public key" readonly>
+        <button type="submit">Enroll device</button>
+        <p class="call">Stores one inventory row on the QKMS. No RESTCONF call yet. The next step is <a href="nodes.html">Nodes</a>.</p>
+      </form>
+      <h2>Enrolled for the conformance site</h2>
+      <table>
+        <thead><tr><th>Device</th><th>Management IP</th><th>Public key</th><th>Next</th></tr></thead>
+        <tbody>
+          <tr><td><code>d:0001.00000001.a50000000001</code></td><td>10.0.1.1</td><td>enrolled</td><td><a href="nodes.html">N1</a></td></tr>
+          <tr><td><code>d:0001.00000002.a50000000002</code></td><td>10.0.1.2</td><td>enrolled</td><td><a href="nodes.html">N2</a></td></tr>
+          <tr><td><code>d:0001.00000003.a50000000003</code></td><td>10.0.2.1</td><td>enrolled</td><td><a href="nodes.html">N3</a></td></tr>
+          <tr><td><code>d:0001.00000004.a50000000004</code></td><td>10.0.2.2</td><td>enrolled</td><td><a href="nodes.html">N4</a></td></tr>
+          <tr><td><code>d:0001.00000005.a50000000005</code></td><td>10.0.3.1</td><td>enrolled</td><td><a href="nodes.html">N5</a></td></tr>
+          <tr><td><code>d:0001.00000006.a50000000006</code></td><td>10.0.3.2</td><td>enrolled</td><td><a href="nodes.html">N6</a></td></tr>
+          <tr><td><code>d:0001.00000011.a50000000011</code></td><td>10.0.1.10</td><td>enrolled</td><td><a href="kmes.html">KME1</a></td></tr>
+          <tr><td><code>d:0001.00000012.a50000000012</code></td><td>10.0.2.10</td><td>enrolled</td><td><a href="kmes.html">KME2</a></td></tr>
+          <tr><td><code>d:0001.00000013.a50000000013</code></td><td>10.0.3.10</td><td>enrolled</td><td><a href="kmes.html">KME3</a></td></tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</body>
+</html>

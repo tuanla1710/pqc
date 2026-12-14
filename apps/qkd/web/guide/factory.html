@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Factory · QKMS</title>
+  <link rel="stylesheet" href="console.css">
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <div class="brand">QKMS console<small>profile P1 · network 0001</small></div>
+      <a href="index.html">Overview</a>
+      <a href="devices.html">Devices</a>
+      <a href="nodes.html">Nodes</a>
+      <a href="kmes.html">KMEs</a>
+      <a href="links.html">Links</a>
+      <a href="saes.html">SAEs</a>
+      <a href="topology.html">Topology</a>
+      <a href="states.html">States</a>
+      <a href="status.html">Status</a>
+      <a href="server.html">Server</a>
+      <a href="factory.html" aria-current="page">Factory</a>
+    </nav>
+    <main>
+      <h1>Factory and replacement</h1>
+      <p class="lead">Every node runs the same <code>node</code> image. Every KME runs the same <code>kme</code> image. Every site runs the same <code>qkms</code> server image. The console is served by that process on TCP 443. A site is personalized by the inventory file, not by a rebuild.</p>
+      <ol>
+        <li>The fixture generates the device ML-DSA-65 key on the unit. The secret stays on the unit.</li>
+        <li>The fixture flashes the image. The device id and the public key are printed. The secret is not printed.</li>
+        <li>The operator sets the management address on the unit.</li>
+        <li>On <a href="devices.html">Devices</a> the operator enrolls that id, the public key, and the address.</li>
+        <li>Later ids come from <a href="nodes.html">Nodes</a>, <a href="kmes.html">KMEs</a>, and <a href="links.html">Links</a>.</li>
+      </ol>
+      <h2>Replace a unit</h2>
+      <p>The new unit repeats steps 1 to 3 and receives a new device id. On <a href="nodes.html">Nodes</a> the operator points the existing node id at the new device. SAE files that are restored keep their SAE ids. A wiped SAE file receives a new SAE id, and <a href="links.html">Links</a> sends a new peer public key before the L2 TLS session starts.</p>
+      <h2>What a release must pass</h2>
+      <p>One version string on the three images and on this bundle. The harness <code>qkd_example</code> runs T1 through T42 and prints PASS. Logs may contain a SAE id, a KME id, a key id UUID, and a status code. Logs must not contain key octets or an ML-DSA secret. This page does not show those logs.</p>
+      <p class="call">TLS on every classical connection is 1.3 with group <code>X25519MLKEM768</code> and ML-DSA-65 certificates. A handshake that omits that group is closed before any body is read.</p>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Links · QKMS</title>
+  <link rel="stylesheet" href="console.css">
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <div class="brand">QKMS console<small>profile P1 · network 0001</small></div>
+      <a href="index.html">Overview</a>
+      <a href="devices.html">Devices</a>
+      <a href="nodes.html">Nodes</a>
+      <a href="kmes.html">KMEs</a>
+      <a href="links.html" aria-current="page">Links</a>
+      <a href="saes.html">SAEs</a>
+      <a href="topology.html">Topology</a>
+      <a href="states.html">States</a>
+      <a href="status.html">Status</a>
+      <a href="server.html">Server</a>
+      <a href="factory.html">Factory</a>
+    </nav>
+    <main>
+      <h1>Links</h1>
+      <p class="lead">The conformance network is fully connected: L_nm = 1 for every n ≠ m. That is 15 ENC links. Each end is its own SAE. Add and remove of those SAE ids are on <a href="saes.html">SAEs</a>.</p>
+      <form class="panel" action="status.html">
+        <label for="a">Node n</label>
+        <input id="a" name="a" value="n:0001.00000001.a10000000001">
+        <label for="b">Node m</label>
+        <input id="b" name="b" value="n:0001.00000003.a10000000003">
+        <label for="l2a">L2 port on n</label>
+        <input id="l2a" name="l2a" value="pipe:L13">
+        <label for="pha">Photon port on n</label>
+        <input id="pha" name="pha" value="photon:L13">
+        <button type="submit">Assign link</button>
+        <p class="call">The backend allocates <code>s:0001.00000001.0003.b101030000</code> and <code>s:0001.00000003.0001.b103010000</code>, PUTs the link on <code>10.0.1.1</code> and on <code>10.0.2.1</code>, GETs each public key, PUTs the peer public key, then PUTs the ML-DSA-65 certificates. A fifth parallel link between the same pair returns HTTP 409.</p>
+      </form>
+      <h2>Fifteen links</h2>
+      <table>
+        <thead><tr><th>Link</th><th>SAE on the lower node</th><th>SAE on the higher node</th><th>Confirm</th></tr></thead>
+        <tbody>
+          <tr><td>L12</td><td><code>s:0001.00000001.0002.b101020000</code></td><td><code>s:0001.00000002.0001.b102010000</code></td><td>inside KME1</td></tr>
+          <tr><td>L13</td><td><code>s:0001.00000001.0003.b101030000</code></td><td><code>s:0001.00000003.0001.b103010000</code></td><td>KME1–KME2</td></tr>
+          <tr><td>L14</td><td><code>s:0001.00000001.0004.b101040000</code></td><td><code>s:0001.00000004.0001.b104010000</code></td><td>KME1–KME2</td></tr>
+          <tr><td>L15</td><td><code>s:0001.00000001.0005.b101050000</code></td><td><code>s:0001.00000005.0001.b105010000</code></td><td>KME1–KME3</td></tr>
+          <tr><td>L16</td><td><code>s:0001.00000001.0006.b101060000</code></td><td><code>s:0001.00000006.0001.b106010000</code></td><td>KME1–KME3</td></tr>
+          <tr><td>L23</td><td><code>s:0001.00000002.0003.b102030000</code></td><td><code>s:0001.00000003.0002.b103020000</code></td><td>KME1–KME2</td></tr>
+          <tr><td>L24</td><td><code>s:0001.00000002.0004.b102040000</code></td><td><code>s:0001.00000004.0002.b104020000</code></td><td>KME1–KME2</td></tr>
+          <tr><td>L25</td><td><code>s:0001.00000002.0005.b102050000</code></td><td><code>s:0001.00000005.0002.b105020000</code></td><td>KME1–KME3</td></tr>
+          <tr><td>L26</td><td><code>s:0001.00000002.0006.b102060000</code></td><td><code>s:0001.00000006.0002.b106020000</code></td><td>KME1–KME3</td></tr>
+          <tr><td>L34</td><td><code>s:0001.00000003.0004.b103040000</code></td><td><code>s:0001.00000004.0003.b104030000</code></td><td>inside KME2</td></tr>
+          <tr><td>L35</td><td><code>s:0001.00000003.0005.b103050000</code></td><td><code>s:0001.00000005.0003.b105030000</code></td><td>KME2–KME3</td></tr>
+          <tr><td>L36</td><td><code>s:0001.00000003.0006.b103060000</code></td><td><code>s:0001.00000006.0003.b106030000</code></td><td>KME2–KME3</td></tr>
+          <tr><td>L45</td><td><code>s:0001.00000004.0005.b104050000</code></td><td><code>s:0001.00000005.0004.b105040000</code></td><td>KME2–KME3</td></tr>
+          <tr><td>L46</td><td><code>s:0001.00000004.0006.b104060000</code></td><td><code>s:0001.00000006.0004.b106040000</code></td><td>KME2–KME3</td></tr>
+          <tr><td>L56</td><td><code>s:0001.00000005.0006.b105060000</code></td><td><code>s:0001.00000006.0005.b106050000</code></td><td>inside KME3</td></tr>
+        </tbody>
+      </table>
+      <p class="call">After the certificates are stored, each SAE opens TLS to its peer on the L2 pipe and HTTPS to its own KME. Both handshakes require group <code>X25519MLKEM768</code>. Live state is on <a href="status.html">Status</a>.</p>
+    </main>
+  </div>
+</body>
+</html>

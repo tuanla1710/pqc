@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Server · QKMS</title>
+  <link rel="stylesheet" href="console.css">
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <div class="brand">QKMS console<small>profile P1 · network 0001</small></div>
+      <a href="index.html">Overview</a>
+      <a href="devices.html">Devices</a>
+      <a href="nodes.html">Nodes</a>
+      <a href="kmes.html">KMEs</a>
+      <a href="links.html">Links</a>
+      <a href="saes.html">SAEs</a>
+      <a href="topology.html">Topology</a>
+      <a href="states.html">States</a>
+      <a href="status.html">Status</a>
+      <a href="server.html" aria-current="page">Server</a>
+      <a href="factory.html">Factory</a>
+    </nav>
+    <main>
+      <h1>QKMS server</h1>
+      <p class="lead">One process, one image, every site. The site is the inventory file and the listen address. This page is served by that process. It does not show a key, a key id, or a secret.</p>
+      <p class="banner">The browser presents an enrolled operator certificate. A handshake without group X25519MLKEM768, or a certificate this server has not enrolled, closes before this page is sent.</p>
+      <table>
+        <thead><tr><th>Field</th><th>This site</th></tr></thead>
+        <tbody>
+          <tr><td>Image</td><td><code>qkms</code> · profile P1</td></tr>
+          <tr><td>Server id</td><td><code>q:0001.00000001.a40000000001</code></td></tr>
+          <tr><td>Listen</td><td><code>10.0.0.1:443</code></td></tr>
+          <tr><td>Operator</td><td><code>o:0001.00000001.a60000000001</code></td></tr>
+          <tr><td>Inventory</td><td>3 KMEs · 6 nodes · 15 SAE pairs</td></tr>
+          <tr><td>Node</td><td><span class="pill up">up</span></td></tr>
+          <tr><td>Key switch</td><td><code>60</code> seconds. Standby becomes the active AES-256 key after this interval.</td></tr>
+        </tbody>
+      </table>
+      <h2>What the process does</h2>
+      <table>
+        <thead><tr><th>Step</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Start</td><td>Load the inventory. Bind TCP 443. Mark every peer down until its handshake succeeds.</td></tr>
+          <tr><td>Console read</td><td><code>GET /api/v1/server</code> and <code>GET /api/v1/status</code>. Allowed while a peer is down.</td></tr>
+          <tr><td>Console write</td><td>The server stores the row, then sends the RESTCONF call. HTTP 409 past a cap. HTTP 503 if that peer is down. The inventory stays unchanged on 503.</td></tr>
+          <tr><td>Restart</td><td>The same file loads again. No QKD key is restored.</td></tr>
+        </tbody>
+      </table>
+      <h2>Key switch</h2>
+      <form class="panel" id="switch-form" action="server.html">
+        <label for="seconds">Seconds before standby becomes active</label>
+        <input id="seconds" name="seconds" value="60">
+        <button type="submit">Set switch</button>
+        <p class="call">Allowed range is 5 to 7200 seconds. The server stores the value and <code>PUT</code>s <code>qln:key-switch</code> on every node. A value outside the range is HTTP 400 and 60 stays. The change applies to the next standby key. The key now in use is not moved.</p>
+      </form>
+      <h2>Enroll another operator</h2>
+      <form class="panel" action="server.html">
+        <label for="op">Operator id</label>
+        <input id="op" name="op" value="o:0001.00000002.a60000000002">
+        <label for="pk">Operator public key</label>
+        <input id="pk" name="pk" value="ML-DSA-65 public key, 1952 octets, Base64">
+        <button type="submit">Enroll operator</button>
+        <p class="call">The workstation keeps the secret. This server stores the public key and signs the certificate. A 17th operator returns HTTP 409. The first operator was entered on the local console of this unit before the listener accepted the network.</p>
+      </form>
+      <p id="result" class="banner" hidden></p>
+      <script>
+        var result = document.getElementById("result");
+        document.getElementById("switch-form").addEventListener("submit", function (event) {
+          event.preventDefault();
+          var seconds = Number(document.getElementById("seconds").value);
+          result.hidden = false;
+          if (!Number.isInteger(seconds) || seconds < 5 || seconds > 7200) {
+            result.textContent = "HTTP 400. switch_seconds must be from 5 to 7200. The stored value stays 60.";
+            return;
+          }
+          result.textContent = "switch_seconds " + seconds + " is stored and pushed to every node. The active key is not moved. The next standby key waits this long.";
+        });
+        document.querySelectorAll("form")[1].addEventListener("submit", function (event) {
+          event.preventDefault();
+          result.hidden = false;
+          result.textContent = "Enroll stores the operator public key only. The secret stays on the workstation. A 17th operator returns HTTP 409.";
+        });
+      </script>
+    </main>
+  </div>
+</body>
+</html>
