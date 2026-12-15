@@ -10,7 +10,7 @@ Server A sits with node A and answers only node A. Server B sits with node B and
 
 The key bytes do not travel on the link between the servers, and they do not travel on the link from A to B. A tells B only the key identifier.
 
-This tree does not emit or detect photons. Sifting, error correction, and privacy amplification belong to the QKD modules. The byte protocol in [protocol.md](protocol.md) starts when those modules already hold a finished key block. A classical model of that quantum stage, used to exercise both servers, is specified in [sim.md](sim.md).
+This tree does not emit or detect photons. Sifting, error correction, and privacy amplification belong to the QKD modules. The byte protocol in [protocol.md](protocol.md) starts when those modules already hold a finished key block. A classical model of that quantum stage, used to exercise both servers, is specified in [sim.md](sim.md). On the running site that model is a TCP photon pipe between the two nodes of each link. A real optical plant replaces the pipe with a fiber between two QKD modules. The ODU encryptor still uses the key those modules deliver to their KMEs.
 
 Every classical connection is TLS 1.3 combined with PQC, as required in [standards.md](standards.md): group `X25519MLKEM768` and ML-DSA-65 certificates. The certificate subject is the peer commissioned by the QKMS. A handshake that omits that group is closed. This session does not replace the quantum exchange.
 

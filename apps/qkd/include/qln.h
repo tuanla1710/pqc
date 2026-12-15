@@ -79,15 +79,47 @@ int qln_key_id_accept(const uint8_t id[QLN_UUID_LEN]);
 int qln_key_id_format(const uint8_t id[QLN_UUID_LEN], char *dst, size_t dst_len);
 int qln_key_id_parse(uint8_t out[QLN_UUID_LEN], const char *text, size_t len);
 
+int qln_x25519(uint8_t out[32], const uint8_t scalar[32], const uint8_t point[32]);
+int qln_x25519_selftest(void);
+
+int qln_photon_mallocs(void);
+int qln_photon_quantum_type(void);
+int qln_photon_saw_classical(uint8_t type);
+int qln_photon_run(int mode, uint8_t key_a[32], uint8_t key_b[32], uint8_t kid[16], int *reason);
+
 int qln_commission_init(void);
 int qln_pipe_init(void);
+typedef struct qln_tls_offer {
+    uint16_t version;
+    uint16_t group;
+    uint16_t cert_alg;
+    uint16_t scheme;
+    int client_cert;
+    int aes_gcm;
+    qln_id client_subject;
+    qln_id server_subject;
+} qln_tls_offer;
+
 int qln_session_init(void);
+int qln_tls_handshake(const qln_tls_offer *offer, const qln_id *expect_client, qln_id *stored_peer,
+                      uint8_t traffic[32]);
+int qln_crypto_case(unsigned tc);
 int qln_photon_init(void);
 int qln_sae_init(void);
 
 int qln_kme_init(void);
 int qln_relay_init(void);
 int qln_qkms_init(void);
+
+int qln_gate_run(unsigned t);
+int qln_catalog_run(unsigned tc);
+int qln_cli_show(const char *what, char *dst, size_t dst_len);
+
+int qln_sha384_selftest(void);
+int qln_serve_main(const char *role, int argc, char **argv);
+int qln_live_run(const char *bin_dir);
+int qln_site_run(const char *bin_dir);
+int qln_bridge_run(void);
 
 #ifdef __cplusplus
 }

@@ -23,7 +23,7 @@
     </nav>
     <main>
       <h1>SAEs</h1>
-      <p class="lead">Add creates one SAE on each node of the pair. Remove deletes both ends. The page lists every SAE id. It does not show a key, a key id, or a secret.</p>
+      <p class="lead">Each row is one SAE. The live console reads that SAE's status and refreshes the QKD key process and the ENC key update. This page does not show a key, a key id, or a secret.</p>
       <h2>Add</h2>
       <form class="panel" action="saes.html">
         <label for="node">Node</label>
@@ -51,6 +51,23 @@
         <button type="submit">Add SAE pair</button>
         <p class="call">The backend allocates two SAE ids, <code>PUT</code>s <code>qln:link</code> on each node, reads each public key, writes the peer public key, then <code>PUT</code>s the ML-DSA-65 certificates on the nodes and on their KMEs. A fifth parallel link between the same pair, or a 65th SAE on one node, returns HTTP 409 and is not stored. Both management sessions must be link up.</p>
       </form>
+      <h2>QKD key</h2>
+      <p class="call">photon: this SAE is producing a key, or the KME pool is empty so one photon run is next. hold: the key is in local RAM and this SAE is waiting until the peer names that same key. copy: active has been copied into standby from this SAE's own RAM. ready: standby holds the next key. stopped: key life elapsed with no peer, so both slots are wiped and a new photon run waits.</p>
+      <h2>ENC key update</h2>
+      <p class="call">The encryptor, not the SAE, selects the key. armed: counting down <code>switch_seconds</code> (5 to 7200, 60 on this site). due: the tick is replacing active with standby, then copying active back into standby. expired: <code>key_life</code> of 30 seconds passed with no peer, which is separate from the tick. Since tick and next tick are seconds. Heard is seconds since the peer's active name was seen. Pool is <code>stored_key_count</code>, 0 to 4.</p>
+      <h2>SAE monitor</h2>
+      <table>
+        <thead><tr><th>SAE</th><th>Link</th><th>Role</th><th>L2</th><th>Photon port</th><th>QKD</th><th>Enc</th><th>Standby</th><th>ENC update</th><th>Since tick</th><th>Next tick</th><th>Heard</th><th>Pool</th><th>Photon</th></tr></thead>
+        <tbody>
+          <tr><td><code>s:0001.00000001.0002.b10102000000</code></td><td>L12</td><td>master</td><td>19312</td><td>19212</td><td><span class="pill up">ready</span></td><td><span class="pill up">active</span></td><td><span class="pill none">empty</span></td><td><span class="pill up">armed</span></td><td>12</td><td>48</td><td>4</td><td>1</td><td><span class="pill up">up</span></td></tr>
+          <tr><td><code>s:0001.00000002.0001.b10201000000</code></td><td>L12</td><td>slave</td><td>19321</td><td>19221</td><td><span class="pill up">ready</span></td><td><span class="pill up">active</span></td><td><span class="pill none">empty</span></td><td><span class="pill up">armed</span></td><td>12</td><td>48</td><td>4</td><td>1</td><td><span class="pill up">up</span></td></tr>
+          <tr><td><code>s:0001.00000001.0003.b10103000000</code></td><td>L13</td><td>master</td><td>19313</td><td>19213</td><td><span class="pill up">ready</span></td><td><span class="pill up">active</span></td><td><span class="pill up">ready</span></td><td><span class="pill up">armed</span></td><td>20</td><td>40</td><td>2</td><td>4</td><td><span class="pill up">up</span></td></tr>
+          <tr><td><code>s:0001.00000003.0001.b10301000000</code></td><td>L13</td><td>slave</td><td>19331</td><td>19231</td><td><span class="pill up">ready</span></td><td><span class="pill up">active</span></td><td><span class="pill up">ready</span></td><td><span class="pill up">armed</span></td><td>20</td><td>40</td><td>2</td><td>4</td><td><span class="pill up">up</span></td></tr>
+          <tr><td><code>s:0001.00000001.0005.b10105000000</code></td><td>L15</td><td>master</td><td>19315</td><td>19215</td><td><span class="pill down">stopped</span></td><td><span class="pill expired">expired</span></td><td><span class="pill none">empty</span></td><td><span class="pill expired">expired</span></td><td>30</td><td>0</td><td>30</td><td>0</td><td><span class="pill down">down</span></td></tr>
+          <tr><td><code>s:0001.00000005.0001.b10501000000</code></td><td>L15</td><td>slave</td><td>19351</td><td>19251</td><td><span class="pill down">stopped</span></td><td><span class="pill expired">expired</span></td><td><span class="pill none">empty</span></td><td><span class="pill expired">expired</span></td><td>30</td><td>0</td><td>30</td><td>0</td><td><span class="pill down">down</span></td></tr>
+        </tbody>
+      </table>
+      <p class="call">The three pairs above are the picture of the two processes. L12 is active and the next ENC tick is 48 seconds away. L13 has standby ready, so the tick has a new key waiting. L15 is stopped: heard age reached key life, the photon pipe is down, and the encryptor has no key. The live QKMS page <code>/console/saes</code> fills every SAE the same way from that SAE's own status.</p>
       <h2>Installed</h2>
       <table>
         <thead><tr><th>Pair</th><th>SAE</th><th>On</th><th>Peer SAE</th><th></th></tr></thead>

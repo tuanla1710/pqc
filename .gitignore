@@ -16,5 +16,11 @@
 
 # QKD images and the operator-console toolchain
 /apps/qkd/build/
+/apps/qkd/build-asan/
+/apps/qkd/.venv/
+__pycache__/
+*.pyc
 /apps/qkd/web/console/node_modules/
 /apps/qkd/web/console/dist/
+qln-sae.json
+qln-qkms.json

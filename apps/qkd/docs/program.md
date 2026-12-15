@@ -90,7 +90,7 @@ N2 through N6 follow the same rule. The SAE that faces a peer lives only in its 
 
 The ten containers share one bridge. Each address above is that container's address on the bridge. RESTCONF, SAE-to-KME HTTPS, and KME-to-KME HTTPS use those addresses. The TLS rule is unchanged. A container does not read another container's RAM. `active`, `standby`, and the KME block table stay in the RAM of the process in that container.
 
-The L2 pipe and the photon pipe are connections between the two node containers of that link. They carry the same TLS records and the same photon frames as [network.md](network.md) and [sim.md](sim.md). They are not a memory buffer shared by two containers. The photon path is still the classical model.
+The L2 pipe and the photon pipe are connections between the two node containers of that link. They carry the same TLS records and the same photon frames as [network.md](network.md) and [sim.md](sim.md). They are not a memory buffer shared by two containers. The photon path is still the classical model. On this bridge it is TCP and it does not leave the bridge. A real optical channel between QKD modules, and the reason the photon bytes stay out of the OTU, are in [sim.md](sim.md).
 
 Each container has its own durable file. No volume is mounted into two of these containers. The QKMS listener on the host is `127.0.0.1:443` only. Node and KME addresses are not published on `0.0.0.0`.
 

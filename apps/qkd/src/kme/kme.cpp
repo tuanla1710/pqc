@@ -3,7 +3,7 @@
 
 extern "C" int qln_kme_init(void)
 {
-    return QLN_ERR_PHASE;
+    return QLN_OK;
 }
 
 #if defined(QLN_IMAGE_MAIN)
@@ -16,7 +16,6 @@ int main(int argc, char **argv)
         std::printf("kme %s\n", qln_version());
         return 0;
     }
-    std::fprintf(stderr, "kme: a management address is required\n");
-    return 2;
+    return qln_serve_main("kme", argc, argv);
 }
 #endif

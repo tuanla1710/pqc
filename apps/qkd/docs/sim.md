@@ -4,6 +4,16 @@ Classical model of the prepare-and-measure run that leaves module A and module B
 
 The model stores every photon as a classical byte. A reader of the quantum-link socket can see the bits. The run demonstrates sifting, the error-rate abort, reconciliation, privacy amplification, and QLS/1 delivery. It is not a quantum channel and it is not a security proof.
 
+## This model and a real optical plant
+
+On this tree the photon pipe is a TCP connection between the two node processes that hold one SAE pair. The lower SAE id connects to the peer photon port, writes one frame, and closes. The frame is type `0x11`, a 2-byte length, a 2-byte count, and 2048 photon bytes. The L2 pipe is a second connection. It carries BASES, SAMPLE, PARITY, FINISH, and HINT. It does not carry the photon frame.
+
+Each `L_nm` link has its own photon pipe and its own key pool. The six-node site sets every `L_nm` to 1, so one pair of nodes has one photon pipe. A second link between the same nodes is a second SAE pair and a second pipe. The KME-to-KME session does not carry the frame. That session carries CONFIRM after both SAEs have deposited.
+
+A real plant replaces the TCP frame with an optical quantum channel between two QKD modules. The photons travel on a separate dark fiber, or on the same fiber as the OTU traffic at a different wavelength. They are not a field of the OTU frame and they are not the ODU payload. The modules sift, reconcile, and distill the 32-octet block, then each delivers that block to the KME at its own station. From that delivery onward the product is unchanged: the master SAE calls Get key on its KME, sends HINT, and the peer SAE calls Get key with key IDs on its own KME. The encryptor applies the active key to the ODU payload with AES-256-GCM. The OTU wraps that payload for transport.
+
+ETSI GS QKD 014 does not define the `0x11` frame. RFC 9340 does not set the photon count, the sample size, or the error threshold. Those limits are in [standards.md](standards.md).
+
 ## Processes
 
 Three processes. Site A and site B are the two machines. The quantum link is a separate forwarder so an eavesdropper model can sit on the photon path without living inside either server.

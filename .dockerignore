@@ -1,0 +1,7 @@
+.git
+.venv
+apps/qkd/.venv
+apps/qkd/build
+**/node_modules
+**/*.o
+**/*.a

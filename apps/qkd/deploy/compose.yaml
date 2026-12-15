@@ -1,0 +1,89 @@
+# Ten containers on one bridge. QKMS is the only host listener, and it is
+# bound to 127.0.0.1. Node and KME addresses stay on the bridge.
+x-image: &image
+  image: qkd-p1:local
+  build:
+    context: ../../..
+    dockerfile: apps/qkd/deploy/Dockerfile
+
+services:
+  qkms:
+    <<: *image
+    entrypoint: ["/usr/local/bin/qkd-qkms"]
+    command: ["--address", "10.0.0.1", "--id", "q:0001.00000001.a40000000001", "--operator", "o:0001.00000001.a60000000001"]
+    ports:
+      - "127.0.0.1:443:443"
+    networks:
+      qkd:
+        ipv4_address: 10.0.0.1
+  kme1:
+    <<: *image
+    entrypoint: ["/usr/local/bin/qkd-kme"]
+    command: ["--address", "10.0.1.10", "--id", "k:0001.00000001.c0ffee000001", "--qkms-id", "q:0001.00000001.a40000000001"]
+    networks:
+      qkd:
+        ipv4_address: 10.0.1.10
+  kme2:
+    <<: *image
+    entrypoint: ["/usr/local/bin/qkd-kme"]
+    command: ["--address", "10.0.2.10", "--id", "k:0001.00000002.c0ffee000002", "--qkms-id", "q:0001.00000001.a40000000001"]
+    networks:
+      qkd:
+        ipv4_address: 10.0.2.10
+  kme3:
+    <<: *image
+    entrypoint: ["/usr/local/bin/qkd-kme"]
+    command: ["--address", "10.0.3.10", "--id", "k:0001.00000003.c0ffee000003", "--qkms-id", "q:0001.00000001.a40000000001"]
+    networks:
+      qkd:
+        ipv4_address: 10.0.3.10
+  n1:
+    <<: *image
+    entrypoint: ["/usr/local/bin/qkd-node"]
+    command: ["--address", "10.0.1.1", "--id", "n:0001.00000001.a10000000001", "--qkms-id", "q:0001.00000001.a40000000001", "--kme", "10.0.1.10", "--kme-id", "k:0001.00000001.c0ffee000001"]
+    networks:
+      qkd:
+        ipv4_address: 10.0.1.1
+  n2:
+    <<: *image
+    entrypoint: ["/usr/local/bin/qkd-node"]
+    command: ["--address", "10.0.1.2", "--id", "n:0001.00000002.a10000000002", "--qkms-id", "q:0001.00000001.a40000000001", "--kme", "10.0.1.10", "--kme-id", "k:0001.00000001.c0ffee000001"]
+    networks:
+      qkd:
+        ipv4_address: 10.0.1.2
+  n3:
+    <<: *image
+    entrypoint: ["/usr/local/bin/qkd-node"]
+    command: ["--address", "10.0.2.1", "--id", "n:0001.00000003.a10000000003", "--qkms-id", "q:0001.00000001.a40000000001", "--kme", "10.0.2.10", "--kme-id", "k:0001.00000002.c0ffee000002"]
+    networks:
+      qkd:
+        ipv4_address: 10.0.2.1
+  n4:
+    <<: *image
+    entrypoint: ["/usr/local/bin/qkd-node"]
+    command: ["--address", "10.0.2.2", "--id", "n:0001.00000004.a10000000004", "--qkms-id", "q:0001.00000001.a40000000001", "--kme", "10.0.2.10", "--kme-id", "k:0001.00000002.c0ffee000002"]
+    networks:
+      qkd:
+        ipv4_address: 10.0.2.2
+  n5:
+    <<: *image
+    entrypoint: ["/usr/local/bin/qkd-node"]
+    command: ["--address", "10.0.3.1", "--id", "n:0001.00000005.a10000000005", "--qkms-id", "q:0001.00000001.a40000000001", "--kme", "10.0.3.10", "--kme-id", "k:0001.00000003.c0ffee000003"]
+    networks:
+      qkd:
+        ipv4_address: 10.0.3.1
+  n6:
+    <<: *image
+    entrypoint: ["/usr/local/bin/qkd-node"]
+    command: ["--address", "10.0.3.2", "--id", "n:0001.00000006.a10000000006", "--qkms-id", "q:0001.00000001.a40000000001", "--kme", "10.0.3.10", "--kme-id", "k:0001.00000003.c0ffee000003"]
+    networks:
+      qkd:
+        ipv4_address: 10.0.3.2
+
+networks:
+  qkd:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.0.0/16
+          gateway: 10.0.255.1

@@ -21,7 +21,7 @@ From the repository root:
 apps/qkd/scripts/build.sh
 ```
 
-The script builds `liblightpqc.a`, then `apps/qkd/build/bin/node`, `kme`, `qkms`, and `qkd_example`. Flags are `-Wall -Wextra -Werror`. A module whose behavior belongs to a later phase returns `QLN_ERR_PHASE`. The harness checks identifiers, key ids, the hash export, and that those modules are linked.
+The script builds `liblightpqc.a`, then `apps/qkd/build/bin/node`, `kme`, `qkms`, and `qkd_example`. Flags are `-Wall -Wextra -Werror`. Each image listens on the address given with `--address` and speaks TLS 1.3 with X25519MLKEM768 and ML-DSA-65 certificates. `qkd_example` with no arguments runs the factory gate. `qkd_example live` starts the three binaries, deposits one key through the KME, and compares the two copies inside the process. The printed status has no key octets.
 
 `make -C apps/qkd console` typechecks the operator console after `npm` is available. The QKMS serves that bundle. The browser talks only to the QKMS.
 

@@ -82,7 +82,7 @@ The last key is the active register already in RAM. The master also sends `{ "ac
 
 `switch_seconds` is the encryptor's own interval, 5 to 7200 inclusive, shipped at 60. The SAE cannot cancel a tick. Before the tick, standby on both sides is either a new key both have agreed or a copy of the active key. A key only one SAE has read stays in the hold. `enc` is `active`, `expired`, or `none`. `standby` on the status line is `ready` or `empty`.
 
-The ODU payload is AES-256-GCM under the active key. The L2 session carries key-id notices and does not carry key octets. A HINT that also contains a key field is discarded, and `dec_keys` is not called.
+The ODU payload is AES-256-GCM under the active key. The L2 session carries key-id notices and does not carry key octets. A HINT that also contains a key field is discarded, and `dec_keys` is not called. The photon bytes that produced the active key travel on the photon pipe in [sim.md](sim.md). They are not placed in the ODU payload or in the OTU frame. The OTU wraps the protected ODU payload for transport.
 
 Exit on L13, with the KME of phase 5 stubbed only as far as Get status, Get key, and deposit: T27 through T29 and T32 through T42. The same five steps then apply to the other fourteen links in phase 10.
 

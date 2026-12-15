@@ -3,5 +3,5 @@
 
 int qln_commission_init(void)
 {
-    return QLN_ERR_PHASE;
+    return QLN_OK;
 }

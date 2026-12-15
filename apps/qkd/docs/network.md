@@ -52,7 +52,7 @@ Server A answers Get key and Get key with key IDs only from an SAE that belongs 
 
 ## Sessions between any two nodes
 
-Every classical connection uses one TLS 1.3 handshake, and that handshake must include PQC. The rule in [standards.md](standards.md) is the same on each row below: version TLS 1.3, group `X25519MLKEM768`, and an ML-DSA-65 certificate on each side. A handshake that omits group 4588 is closed before any application byte. `liblightpqc.a` supplies the ML-KEM-768 half and the ML-DSA-65 signatures. The quantum photon frame stays on the quantum link.
+Every classical connection uses one TLS 1.3 handshake, and that handshake must include PQC. The rule in [standards.md](standards.md) is the same on each row below: version TLS 1.3, group `X25519MLKEM768`, and an ML-DSA-65 certificate on each side. A handshake that omits group 4588 is closed before any application byte. `liblightpqc.a` supplies the ML-KEM-768 half and the ML-DSA-65 signatures. The quantum photon frame stays on the quantum link. That link is the per-SAE-pair photon pipe in [sim.md](sim.md). It is not the KME-to-KME session, and the frame is not a field of the OTU.
 
 The certificate subject is the text form of the peer the QKMS commissioned for that connection. A subject that names any other id closes the handshake. The TLS record is the only cipher on the pipe.
 

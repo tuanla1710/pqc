@@ -10,6 +10,5 @@ int main(int argc, char **argv)
         printf("node %s\n", qln_version());
         return 0;
     }
-    fprintf(stderr, "node: a management address is required\n");
-    return 2;
+    return qln_serve_main("node", argc, argv);
 }
